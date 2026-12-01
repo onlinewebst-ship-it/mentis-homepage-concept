@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentis Clinic — Homepage concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B3D67;
+  --navy-deep:#082C4B;
+  --blue:#1470B2;
+  --sky:#5BA6D9;
+  --purple:#273272;
+  --ink:#1D2B36;
+  --muted:#5C6E7E;
+  --line:#E1EAF2;
+  --soft:#F4F8FC;
+  --amber:#9A5B00;
+  --amber-bg:#FFF6E6;
+  --amber-line:#F0D49B;
+  --green:#1FA855;
+  --tf:#8B5CF6;
+  --tf-bg:#F5F1FF;
+  --sem:#0E7490;
+  --sem-bg:#EAF7FA;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(11,61,103,.06),0 8px 24px rgba(11,61,103,.07);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:'Rubik',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;font-weight:800;line-height:1.12;color:var(--navy);margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* ---------- concept toolbar ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:80;
+  background:var(--navy-deep);color:#fff;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:10px 20px;font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.toolbar b{font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:.02em}
+.toolbar .spacer{flex:1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:12px;opacity:.95}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.dot.tf{background:var(--tf)}
+.dot.sem{background:var(--sem)}
+.tgl{
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);
+  color:#fff;font:600 12px/1 'Rubik',sans-serif;letter-spacing:.04em;text-transform:uppercase;
+  padding:9px 14px;border-radius:6px;cursor:pointer;
+}
+.tgl:hover{background:rgba(255,255,255,.18)}
+body.ann-off .ann{display:none!important}
+
+/* ---------- annotations ---------- */
+.ann{transition:opacity .2s}
+.ann-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 10.5px/1 'Rubik',sans-serif;letter-spacing:.09em;text-transform:uppercase;
+  padding:5px 9px;border-radius:4px;white-space:nowrap;
+}
+.ann-tag.tf{background:var(--tf-bg);color:var(--tf);border:1px solid #DDD0FF}
+.ann-tag.sem{background:var(--sem-bg);color:var(--sem);border:1px solid #BFE5EC}
+.ann-tag.page{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.ann-tag.done{background:#E9F9EF;color:#14803F;border:1px solid #BFEAD1}
+.ann-note{
+  font:500 11.5px/1.45 'Rubik',sans-serif;color:var(--muted);
+  border-left:2px solid var(--line);padding-left:10px;
+}
+
+/* ---------- zone banners ---------- */
+.zone{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:14px 32px;font-size:12.5px;
+}
+.zone .zlabel{
+  font:700 11px/1 'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  padding:7px 12px;border-radius:5px;
+}
+.zone .zdesc{color:var(--muted);max-width:760px}
+.zone.tf{background:var(--tf-bg);border-top:1px solid #E8DEFF;border-bottom:1px solid #E8DEFF}
+.zone.tf .zlabel{background:var(--tf);color:#fff}
+.zone.sem{background:var(--sem-bg);border-top:1px solid #CFEAF1;border-bottom:1px solid #CFEAF1}
+.zone.sem .zlabel{background:var(--sem);color:#fff}
+
+/* ---------- site header ---------- */
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;gap:28px;height:88px}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand img{height:58px;width:auto}
+.brand-fallback{display:none}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--navy)}
+.nav a{opacity:.9}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--sky)}
+.head-actions{display:flex;gap:10px;align-items:center}
+.head-call{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--navy);color:#fff;font-weight:600;font-size:14px;
+  padding:11px 16px;border-radius:6px;
+}
+.head-call svg{width:15px;height:15px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(100deg,rgba(8,44,75,.94) 0%,rgba(11,61,103,.88) 46%,rgba(20,112,178,.62) 100%),
+             url('https://mentisclinic.co.uk/wp-content/uploads/2023/07/mentis-clinic-outside-1024x461.jpg') center/cover no-repeat;
+  background-color:#0B3D67;
+  color:#fff;
+}
+.hero-inner{padding-top:56px;padding-bottom:44px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  padding:7px 14px;border-radius:99px;
+  font-size:12.5px;font-weight:500;letter-spacing:.02em;
+  margin-bottom:22px;
+}
+.eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:#5BE58A;box-shadow:0 0 0 4px rgba(91,229,138,.22)}
+.hero h1{
+  color:#fff;font-size:clamp(38px,5.1vw,62px);letter-spacing:-.015em;
+  max-width:15ch;
+}
+.hero .sub{
+  margin:18px 0 0;max-width:60ch;font-size:clamp(16px,1.55vw,19px);
+  color:rgba(255,255,255,.9);line-height:1.55;
+}
+.hero .sub strong{color:#fff;font-weight:600}
+
+/* three CTAs */
+.cta-row{
+  display:grid;grid-template-columns:1.05fr 1.05fr .9fr;gap:14px;
+  margin-top:34px;max-width:940px;
+}
+.cta{
+  display:flex;align-items:center;gap:14px;
+  background:#fff;color:var(--navy);border-radius:var(--radius);
+  padding:16px 18px;text-align:left;border:1px solid transparent;
+  box-shadow:0 10px 26px rgba(4,24,41,.22);
+  transition:transform .15s ease,box-shadow .15s ease;
+  cursor:pointer;width:100%;height:100%;align-items:center;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(4,24,41,.3)}
+.cta .ico{
+  flex:0 0 42px;width:42px;height:42px;border-radius:9px;
+  display:grid;place-items:center;background:var(--soft);color:var(--blue);
+}
+.cta .ico svg{width:21px;height:21px}
+.cta .lab{
+  font:600 10.5px/1 'Rubik',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  display:block;margin-bottom:5px;
+}
+.cta .val{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;line-height:1.2;display:block}
+.cta .meta{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.cta.primary{background:var(--sky);color:#fff;border-color:rgba(255,255,255,.4)}
+.cta.primary .lab{color:rgba(255,255,255,.8)}
+.cta.primary .meta{color:rgba(255,255,255,.85)}
+.cta.primary .ico{background:rgba(255,255,255,.18);color:#fff}
+.cta.primary:hover{background:#4E9CD2}
+.cta.ghost{background:#fff;border-color:#fff;color:var(--navy)}
+.cta.ghost .lab{color:var(--muted)}
+.cta.ghost .meta{color:var(--muted)}
+.cta.ghost .ico{background:var(--soft);color:var(--blue)}
+.cta.ghost:hover{background:#F1F7FC}
+
+/* trust strip */
+.trust{
+  display:flex;gap:26px;flex-wrap:wrap;align-items:center;
+  margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:13px;color:rgba(255,255,255,.85);
+}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:15px;height:15px;opacity:.9}
+.stars{color:#FFC94D;letter-spacing:1px;font-size:13px}
+
+/* fold marker */
+.fold{
+  display:flex;align-items:center;gap:14px;
+  padding:0 32px;height:0;position:relative;
+}
+.fold-line{
+  position:relative;height:2px;background:repeating-linear-gradient(90deg,#C9D6E2 0 10px,transparent 10px 20px);
+  margin:0;
+}
+.fold-label{
+  position:absolute;left:50%;transform:translateX(-50%);
+  background:#fff;border:1px dashed #C9D6E2;color:var(--muted);
+  font:600 10.5px/1 'Rubik',sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 14px;border-radius:99px;white-space:nowrap;
+}
+
+/* ---------- products ---------- */
+.products{background:#fff;padding:54px 0 20px}
+.sec-head{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(26px,3vw,36px)}
+.sec-head p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.sec-head .right{margin-left:auto;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prose{max-width:790px}
+.prose h2{font-size:27px;margin:0 0 14px;color:#0B3D67}
+.prose h2+p{margin-top:0}
+.prose p{font-size:16.5px;line-height:1.65;color:#3a4653;margin:0 0 15px}
+.prose .strap{font-size:21px;font-weight:800;color:#0B3D67;letter-spacing:-.2px;margin:26px 0 10px}
+.prose .small{font-size:13.5px;color:#6b7784;line-height:1.5}
+.hero .incl{font-size:15px;color:#2c3a48;margin:16px 0 0;max-width:640px;line-height:1.55}
+.hero .incl b{color:#0B3D67}
+.livefrom{display:inline-block;font:600 11.5px/1 Rubik,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#FFF4E0;color:#8a5a00;border:1px solid #F0D6A8;border-radius:4px;padding:4px 7px;margin-left:8px;vertical-align:middle}
+.card{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px 20px;display:flex;flex-direction:column;
+  transition:box-shadow .16s ease,transform .16s ease,border-color .16s ease;
+}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#CFE0EE}
+.card .cico{
+  width:40px;height:40px;border-radius:9px;display:grid;place-items:center;
+  background:var(--soft);color:var(--blue);margin-bottom:14px;
+}
+.card .cico svg{width:20px;height:20px}
+.card h3{font-size:16.5px;letter-spacing:-.005em;line-height:1.3}
+.card .desc{font-size:13.5px;color:var(--muted);margin:8px 0 14px;line-height:1.55;flex:1}
+.price{
+  font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--navy);
+  display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:14px;
+}
+.price .unit{font-family:'Rubik',sans-serif;font-weight:400;font-size:12px;color:var(--muted)}
+.chip{
+  display:inline-block;font:600 10px/1 'Rubik',sans-serif;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 7px;border-radius:4px;
+}
+.chip.tbc{background:#F1F4F8;color:#7A8A99;border:1px solid #E1E8EF}
+.chip.free{background:#E9F9EF;color:#14803F;border:1px solid #BFEAD1}
+.chip.soon{background:#FFF0EE;color:#B4321F;border:1px solid #F5C9C2}
+.book{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:12px 14px;border-radius:6px;margin-top:auto;
+  background:var(--navy);color:#fff;
+  font:600 12.5px/1 'Rubik',sans-serif;letter-spacing:.09em;text-transform:uppercase;
+  border:1px solid var(--navy);cursor:pointer;
+}
+.book:hover{background:var(--navy-deep)}
+.book svg{width:14px;height:14px}
+.card .route{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:62px;justify-content:flex-end}
+.more{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 'Rubik',sans-serif;
+  color:var(--blue);letter-spacing:.01em}
+.more svg{width:13px;height:13px}
+.more:hover{color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+
+/* medication gate variant */
+.card.gated{border-color:var(--amber-line);background:linear-gradient(180deg,#FFFDF9,#fff)}
+.card.gated .cico{background:var(--amber-bg);color:var(--amber)}
+.card.gated .book{background:#fff;color:var(--amber);border-color:#E7C27A}
+.card.gated .book:hover{background:var(--amber-bg)}
+.gate-note{
+  display:flex;gap:8px;align-items:flex-start;
+  background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:6px;
+  padding:9px 10px;margin-bottom:14px;
+  font-size:11.8px;line-height:1.45;color:#6B4A0B;
+}
+.gate-note svg{width:14px;height:14px;flex:0 0 14px;margin-top:2px}
+
+/* ---------- team ---------- */
+.team{background:var(--soft);padding:54px 0 58px;border-top:1px solid var(--line)}
+.team-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center}
+.person .ph{aspect-ratio:1/1;overflow:hidden;background:#DCE7F1}
+.person .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.person .pn{padding:13px 12px 15px}
+.person .pn strong{display:block;font-family:'Poppins',sans-serif;font-size:12.8px;color:var(--navy);line-height:1.3}
+.person .pn span{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
+.team-foot{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+.btn-line{
+  display:inline-flex;align-items:center;gap:9px;
+  border:1.5px solid var(--navy);color:var(--navy);background:#fff;
+  font:600 12.5px/1 'Rubik',sans-serif;letter-spacing:.09em;text-transform:uppercase;
+  padding:13px 20px;border-radius:6px;
+}
+.btn-line:hover{background:var(--navy);color:#fff}
+
+/* ---------- footer ---------- */
+.foot{background:var(--navy-deep);color:rgba(255,255,255,.78);padding:44px 0 34px;font-size:13.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot h4{color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot .addr{line-height:1.7}
+.foot .reg{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ---------- chatbot ---------- */
+.chat{
+  position:fixed;right:24px;bottom:24px;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+}
+.chat-bubble{
+  background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(8,44,75,.22);
+  padding:14px 16px;max-width:270px;display:flex;gap:11px;align-items:flex-start;
+  border:1px solid var(--line);
+}
+.chat-bubble .av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 36px;background:#DCE7F1}
+.chat-bubble p{margin:0;font-size:12.8px;line-height:1.45;color:var(--ink)}
+.chat-bubble .x{background:none;border:0;color:#98A6B4;cursor:pointer;font-size:15px;line-height:1;padding:0 0 0 4px}
+.chat-btn{
+  width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;
+  background:#2F6FED;color:#fff;display:grid;place-items:center;
+  box-shadow:0 12px 30px rgba(47,111,237,.42);
+}
+.chat-btn svg{width:26px;height:26px}
+
+/* ---------- callback modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:120;display:none;
+  background:rgba(8,44,75,.55);backdrop-filter:blur(3px);
+  padding:24px;overflow:auto;
+}
+.modal.open{display:grid;place-items:center}
+.modal-card{
+  background:#fff;border-radius:14px;max-width:440px;width:100%;
+  padding:28px 28px 24px;box-shadow:0 30px 70px rgba(4,24,41,.4);position:relative;
+}
+.modal-card h3{font-size:22px;margin-bottom:6px}
+.modal-card p.lead{margin:0 0 20px;color:var(--muted);font-size:13.5px}
+.field{margin-bottom:14px}
+.field label{display:block;font:600 11px/1 'Rubik',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:7px}
+.field input{width:100%;padding:12px 13px;border:1px solid #CBD8E3;border-radius:6px;font:400 15px 'Rubik',sans-serif;color:var(--ink)}
+.field input:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:var(--sky)}
+.consent{display:flex;gap:9px;align-items:flex-start;font-size:11.8px;color:var(--muted);line-height:1.45;margin:14px 0 18px}
+.consent input{margin-top:2px}
+.modal .go{width:100%;padding:14px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:600 13px/1 'Rubik',sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.modal .go:hover{background:var(--navy-deep)}
+.modal .close{position:absolute;top:14px;right:14px;background:none;border:0;font-size:20px;color:#9AA9B7;cursor:pointer;line-height:1}
+.hint{font-size:11px;color:#7A8A99;margin-top:10px;text-align:center}
+
+/* responsive */
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(3,1fr)}
+  .cta-row{grid-template-columns:1fr 1fr}
+  .cta-row .cta:last-child{grid-column:1/-1}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .site-head .wrap{height:auto;padding:14px 18px;flex-wrap:wrap;gap:12px}
+  .grid{grid-template-columns:1fr}
+  .cta-row{grid-template-columns:1fr}
+  .cta-row .cta:last-child{grid-column:auto}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{padding-top:38px;padding-bottom:32px}
+  .hero h1{font-size:34px;letter-spacing:-.02em;max-width:100%}
+  .hero .sub{font-size:15.5px}
+  .head-actions{margin-left:auto}
+  .foot-grid{grid-template-columns:1fr}
+  .zone{padding:14px 18px}
+  .chat{right:14px;bottom:14px}
+  .chat-bubble{display:none}
+  .chat .ann{display:none}
+  .legend{display:none}
+  .toolbar{padding:9px 16px;gap:10px}
+}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  /* shareable build: annotations off, review chrome hidden */
+  .toolbar{display:none!important}
+  .ann{display:none!important}
+  .zone{display:none!important}
+  .fold{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ══════════ concept toolbar ══════════ -->
+<div class="toolbar">
+  <b>Mentis Clinic — Homepage concept</b>
+  <span style="opacity:.6">v4 · 25 Nov 2026 · Faisal copy + 6 products</span>
+  <span class="spacer"></span>
+  <div class="legend">
+    <span class="lg"><span class="dot tf"></span> Therapy Flow (CRM)</span>
+    <span class="lg"><span class="dot sem"></span> Semble (EMR)</span>
+  </div>
+  <button class="tgl" id="annToggle">Annotations: on</button>
+</div>
+
+<!-- ══════════ site header ══════════ -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="assets/mentis-logo.png" alt="Mentis Clinic">
+    </a>
+    <nav class="nav">
+      <a href="#">Assessments</a>
+      <a href="#">Fees</a>
+      <a href="#">Our Team</a>
+      <a href="#">Reviews</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <a class="head-call" href="tel:01482266956">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        01482 266956
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ ZONE A ══════════ -->
+<div class="zone tf ann">
+  <span class="zlabel">Zone A — top half</span>
+  <span class="zdesc"><strong>Enquiry layer.</strong> Three actions only, all of which create or update a lead in <strong>Therapy Flow</strong>. Nothing here reaches the clinical record.</span>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="pulse"></span> CQC registered · Online across the UK</div>
+
+    <h1>Be yourself,<br>be heard.</h1>
+    <p class="sub">
+      Consultant-led combined ADHD and autism assessment for adults aged 16 and over.
+      <strong>No referral needed</strong> — online across the UK, or face-to-face at our Beverley clinic.
+      First appointment normally within a week.
+    </p>
+
+    <p class="incl">A 60-minute post-diagnosis support appointment with a Mentis coach or therapist is included with your assessment fee. <span class="livefrom">Product live 1 Feb 2027</span></p>
+
+    <!-- three CTAs -->
+    <div class="cta-row">
+      <a class="cta primary" href="tel:01482266956">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        </span>
+        <span>
+          <span class="lab">Call us</span>
+          <span class="val">01482 266956</span>
+          <span class="meta">Mon–Fri, 9am–5pm</span>
+        </span>
+      </a>
+
+      <button class="cta" data-open-callback>
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+        </span>
+        <span>
+          <span class="lab">Request a callback</span>
+          <span class="val">We'll ring you</span>
+          <span class="meta">Name and number only — usually same day</span>
+        </span>
+      </button>
+
+      <a class="cta ghost" href="#">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span>
+          <span class="lab">Interactive tool</span>
+          <span class="val">ADHD self-check</span>
+          <span class="meta">2 minutes · no sign-up</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> CQC registered</span>
+      <span><span class="stars">★★★★★</span> 4.8 from 115 Doctify reviews</span>
+      <span>First appointment normally within a week</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> No referral needed</span>
+      <span class="ann ann-tag tf">→ Therapy Flow</span>
+    </div>
+  </div>
+</section>
+
+<!-- fold -->
+<div class="fold">
+  <div class="fold-line" style="width:100%">
+    <span class="fold-label">the fold ≈ 1080 × 720</span>
+  </div>
+</div>
+
+<!-- ══════════ ZONE B ══════════ -->
+<div class="zone sem ann" style="margin-top:26px">
+  <span class="zlabel">Zone B — bottom half</span>
+  <span class="zdesc"><strong>Commitment layer.</strong> Bookings write straight into <strong>Semble</strong>, the clinical record — because a booked appointment is a clinical process. Medication is the one exception: it is gated behind a suitability questionnaire.</span>
+</div>
+
+<!-- ══════════ PRODUCTS ══════════ -->
+<section class="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Choose your next step</h2>
+        <p>Every option below is delivered by our own clinicians over secure video, or in person at our Beverley clinic. Prices are what you pay — no hidden assessment fees.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      
+
+      <article class="card">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg></span>
+        <h3>Combined ADHD &amp; Autism Assessment</h3>
+        <p class="desc">ADHD and autism considered together, in one pathway — because they so often occur together, and the distinction changes what helps. <strong>One report</strong>, with separate sections for autism and for ADHD.</p>
+        <div class="price">£695 <span class="unit">two-part · includes 60-min post-diagnosis session <span class="livefrom">from 1 Feb 2027</span></span></div>
+        <button class="book" type="button">Book now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="route"><a class="more" href="https://mentisclinic.co.uk/assessments-and-treatment-at-mentis-clinic/">More Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+
+      <article class="card">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3v5a3 3 0 0 0 6 0V3"/><path d="M7.5 3v18"/><path d="M17 3c-1.7 0-3 2.2-3 5.5S15.3 14 17 14s3-2.2 3-5.5S18.7 3 17 3Z"/><path d="M17 14v7"/></svg></span>
+        <h3>Consultant Review</h3>
+        <p class="desc">A consultant psychiatrist's opinion — second opinion, medication review or ongoing care.</p>
+        <div class="price">£350 <span class="unit">per review</span></div>
+        <button class="book" type="button">Book now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="route"><span class="ann ann-tag done">Draft created</span><a class="more" href="https://mentisclinic.co.uk/consultant-review/">More Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+
+      <!-- 5 — MEDICATION GATE -->
+      <article class="card gated">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5 15.5 15.5"/></svg></span>
+        <h3>Medication &amp; Titration</h3>
+        <p class="desc">Titration, private prescriptions and annual medication review, overseen by a consultant.</p>
+        <div class="price">£100 <span class="unit">titration review · £150 annual</span></div>
+        <div class="gate-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          <span><strong>Not bookable online.</strong> Complete the suitability questionnaire first — Dave will respond within hours.</span>
+        </div>
+        <button class="book">Check suitability
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="route"><span class="ann ann-tag done">Draft created</span><a class="more" href="https://mentisclinic.co.uk/medication-and-titration/">More Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+
+      <article class="card">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+        <h3>ADHD &amp; ASD Coaching</h3>
+        <p class="desc">One-to-one coaching with a specialist ADHD coach. Start with a free discovery call.</p>
+        <div class="price">£85 <span class="unit">per session · £450 for six</span></div>
+        <div style="margin-bottom:14px"><span class="chip free">Free 40-min discovery call</span></div>
+        <button class="book" type="button">Book now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="route"><a class="more" href="https://mentisclinic.co.uk/mentis-coaching/">More Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+
+      <article class="card">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 15c0-3-2.2-5.5-5.5-5.5 0 3 2.2 5.5 5.5 5.5Z"/></svg></span>
+        <h3>Thrive &amp; Adapt</h3>
+        <p class="desc">Our two-session psychoeducation programme — understand your diagnosis, build an action plan.</p>
+        <div class="price">£200 <span class="unit">both sessions</span></div>
+        <button class="book" type="button">Book now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="route"><a class="more" href="https://mentisclinic.co.uk/ultimate-adhd-toolkit/">More Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+
+      <article class="card">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5a2.5 2.5 0 0 0-2.5-2.5H12l-2-2 2-2h5.5A2.5 2.5 0 0 0 20 5.5"/><path d="M4 9.5A2.5 2.5 0 0 0 6.5 12H12l-2 2H6.5A2.5 2.5 0 0 0 4 18.5"/></svg></span>
+        <h3>Therapy &amp; Mental Health</h3>
+        <p class="desc">Counselling, psychotherapy and mental health support with our clinical team.</p>
+        <div class="price"><span class="chip tbc">Enquire for pricing</span></div>
+        <button class="book" type="button">Book now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="route"><a class="more" href="https://mentisclinic.co.uk/mental-health-clinic/">More Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<!-- ══════════ WHY COMBINED / SUPPORT ══════════ -->
+<section class="products" style="padding-top:8px">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Why a combined ADHD and autism assessment?</h2>
+      <p>ADHD and autism overlap in many areas, and some people are both autistic and have ADHD.</p>
+      <p>Considering both together builds a fuller picture of a person&rsquo;s experiences, strengths, challenges and support needs. Our assessment pathway is informed by NICE guidelines for autism and ADHD.</p>
+      <p><strong>You get one report</strong>, with separate sections setting out the evidence for autism and for ADHD &mdash; and it helps you understand what will help and support you going forward.</p>
+
+      <h2 style="margin-top:40px">Why Mentis Clinic?</h2>
+      <p>A thorough assessment and an accurate diagnosis matter, but they are often only the beginning.</p>
+      <p>Our aim is to help people understand what their diagnosis means for them, and to support them with the next steps &mdash; so that assessment leads to greater understanding, practical change and a better quality of life.</p>
+
+      <h2 style="margin-top:40px">Support beyond diagnosis</h2>
+      <p>Understanding your diagnosis can take time.</p>
+      <p>We can help you explore what it means for your work, relationships, wellbeing and everyday life &mdash; identify your strengths and challenges, and consider practical ways of adapting things to work better for you.</p>
+      <p>Further support may include medication titration and prescribing, therapy, ADHD/autism coaching, or learning more about neurodiversity. Because these services sit within the same clinic, we can help you work out which route feels most appropriate for you.</p>
+
+      <p class="strap">Diagnose accurately. Support early. Improve lives.</p>
+      <p class="small">Mentis Clinic does not currently provide NHS-funded or Right to Choose assessments &mdash; if either of those is essential to you, please check with your GP.</p>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Meet the team</h2>
+        <p>Consultant psychiatrists, nurses and therapists — the people who will actually see you.</p>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="person">
+        <div class="ph"><img src="https://mentisclinic.co.uk/wp-content/uploads/2023/07/profile-shaikh-300x257.jpg" alt="Dr Faisal Shaikh"></div>
+        <div class="pn"><strong>Dr Faisal Shaikh</strong><span>Consultant – Senior Psychiatrist</span></div>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="https://mentisclinic.co.uk/wp-content/uploads/2023/07/Bisharda-photo.png" alt="Dr Bisharda Angom"></div>
+        <div class="pn"><strong>Dr Bisharda Angom</strong><span>Consultant – Child &amp; Adolescent</span></div>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="https://mentisclinic.co.uk/wp-content/uploads/2025/12/Loren-Picture-768x1395.jpg" alt="Loren Stevens"></div>
+        <div class="pn"><strong>Loren Stevens</strong><span>Social Worker &amp; Mental Health Practitioner</span></div>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="https://mentisclinic.co.uk/wp-content/uploads/2024/06/1000000111-287x300.png" alt="David Green"></div>
+        <div class="pn"><strong>David Green</strong><span>Mental Health Nurse</span></div>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="https://mentisclinic.co.uk/wp-content/uploads/2024/06/Screenshot-2024-06-13-at-19.34.49-251x300.png" alt="Hannah Lewis"></div>
+        <div class="pn"><strong>Hannah Lewis</strong><span>Counsellor &amp; Psychotherapist</span></div>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="https://mentisclinic.co.uk/wp-content/uploads/2026/10/rebecca-square-768x768.jpg" alt="Rebecca Wenham"></div>
+        <div class="pn"><strong>Rebecca Wenham</strong><span>ADHD Coach</span></div>
+      </div>
+    </div>
+
+    <div class="team-foot">
+      <a class="btn-line" href="#">Meet all 12 clinicians</a>
+      <span class="ann-note ann">Team is a trust signal, not a funnel step — no routing.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ footer ══════════ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Mentis Clinic</h4>
+        <div class="addr">
+          The Annexe, Molescroft Surgery<br>
+          Lockwood Road, Beverley<br>
+          HU17 9GQ
+        </div>
+        <div style="margin-top:14px">
+          <a href="tel:01482266956">01482 266956</a><br>
+          <a href="mailto:info@mentisclinic.co.uk">info@mentisclinic.co.uk</a>
+        </div>
+      </div>
+      <div>
+        <h4>Assessments</h4>
+        <ul>
+          <li><a href="#">ADHD assessment</a></li>
+          <li><a href="#">Autism assessment</a></li>
+          <li><a href="#">Mentis 360 Combined</a></li>
+          <li><a href="#">Medication &amp; titration</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Coaching</a></li>
+          <li><a href="#">Thrive &amp; Adapt</a></li>
+          <li><a href="#">Therapy</a></li>
+          <li><a href="#">Fees</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Clinic</h4>
+        <ul>
+          <li><a href="#">Our team</a></li>
+          <li><a href="#">Reviews</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="reg">
+      <span>© Mentis Clinic 2026 · CQC regulated</span>
+      <span>Mentis Clinic Ltd · Registered in England &amp; Wales 14339722 · ICO ZA157881</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ chatbot (existing) ══════════ -->
+<div class="chat">
+  <span class="ann ann-tag tf" style="box-shadow:0 6px 18px rgba(8,44,75,.18)">Existing chat → Therapy Flow</span>
+  <div class="chat-bubble" id="chatBubble">
+    <img class="av" src="https://mentisclinic.co.uk/wp-content/uploads/2026/10/rebecca-square-768x768.jpg" alt="">
+    <p>Hi there! If you have a question, chat with us here.</p>
+    <button class="x" onclick="document.getElementById('chatBubble').style.display='none'">×</button>
+  </div>
+  <button class="chat-btn" aria-label="Open chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg>
+  </button>
+</div>
+
+<!-- ══════════ callback modal ══════════ -->
+<div class="modal" id="cbModal">
+  <div class="modal-card">
+    <button class="close" data-close-callback>×</button>
+    <h3>Request a callback</h3>
+    <p class="lead">Leave your name and number and one of our team will ring you back — usually the same day.</p>
+
+    <div class="field">
+      <label for="cb-name">Your name</label>
+      <input id="cb-name" type="text" placeholder="First and last name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="cb-phone">Phone number</label>
+      <input id="cb-phone" type="tel" placeholder="07…" autocomplete="tel">
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" id="cb-consent">
+      <span>I'm happy for Mentis Clinic to contact me about my enquiry. I understand this form doesn't collect medical details, and I can ask for my information to be deleted at any time.</span>
+    </label>
+
+    <button class="go">Request my callback</button>
+    <p class="hint ann">Mockup only — no submission. On the live site this posts into Therapy Flow.</p>
+  </div>
+</div>
+
+<script>
+  // annotation toggle
+  const tgl = document.getElementById('annToggle');
+  tgl.addEventListener('click', () => {
+    document.body.classList.toggle('ann-off');
+    const off = document.body.classList.contains('ann-off');
+    tgl.textContent = 'Annotations: ' + (off ? 'off' : 'on');
+  });
+
+  // callback modal
+  const modal = document.getElementById('cbModal');
+  document.querySelectorAll('[data-open-callback]').forEach(b => {
+    b.addEventListener('click', () => modal.classList.add('open'));
+  });
+  document.querySelectorAll('[data-close-callback]').forEach(b => {
+    b.addEventListener('click', () => modal.classList.remove('open'));
+  });
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+</script>
+</body>
+</html>
