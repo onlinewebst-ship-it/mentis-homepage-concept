@@ -142,8 +142,8 @@ body.ann-off .ann{display:none!important}
 
 /* three CTAs */
 .cta-row{
-  display:grid;grid-template-columns:1.05fr 1.05fr .9fr;gap:14px;
-  margin-top:34px;max-width:940px;
+  display:grid;grid-template-columns:1.02fr 1.02fr .96fr .96fr;gap:12px;
+  margin-top:34px;max-width:1100px;
 }
 .cta{
   display:flex;align-items:center;gap:14px;
@@ -175,6 +175,11 @@ body.ann-off .ann{display:none!important}
 .cta.ghost .meta{color:var(--muted)}
 .cta.ghost .ico{background:var(--soft);color:var(--blue)}
 .cta.ghost:hover{background:#F1F7FC}
+.cta.wa{background:#25D366;color:#0A2E1E;border-color:rgba(255,255,255,.55)}
+.cta.wa .lab{color:#0A2E1E;opacity:.72}
+.cta.wa .meta{color:#0A2E1E;opacity:.8}
+.cta.wa .ico{background:rgba(255,255,255,.55);color:#0A2E1E}
+.cta.wa:hover{background:#1FBE5A}
 
 /* trust strip */
 .trust{
@@ -345,10 +350,12 @@ body.ann-off .ann{display:none!important}
 @media (max-width:1080px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .team-grid{grid-template-columns:repeat(3,1fr)}
-  .cta-row{grid-template-columns:1fr 1fr}
-  .cta-row .cta:last-child{grid-column:1/-1}
+
   .foot-grid{grid-template-columns:1fr 1fr}
   .nav{display:none}
+}
+@media (max-width:900px){
+  .cta-row{grid-template-columns:1fr 1fr}
 }
 @media (max-width:680px){
   .wrap{padding:0 18px}
@@ -435,7 +442,7 @@ body.ann-off .ann{display:none!important}
 
     <p class="incl">A 60-minute post-diagnosis support appointment with a Mentis coach or therapist is included with your assessment fee. <span class="livefrom">Product live 1 Feb 2027</span></p>
 
-    <!-- three CTAs -->
+    <!-- four CTAs: call, WhatsApp, callback, self-check -->
     <div class="cta-row">
       <a class="cta primary" href="tel:01482266956">
         <span class="ico">
@@ -448,6 +455,17 @@ body.ann-off .ann{display:none!important}
         </span>
       </a>
 
+      <a class="cta wa" href="https://wa.me/447472390666?text=Hi%2C%20I%27d%20like%20help%20choosing%20the%20right%20service" target="_blank" rel="noopener">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        </span>
+        <span>
+          <span class="lab">Message us</span>
+          <span class="val">WhatsApp</span>
+          <span class="meta">Fastest reply</span>
+        </span>
+      </a>
+
       <button class="cta" data-open-callback>
         <span class="ico">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
@@ -455,7 +473,7 @@ body.ann-off .ann{display:none!important}
         <span>
           <span class="lab">Request a callback</span>
           <span class="val">We'll ring you</span>
-          <span class="meta">Name and number only — usually same day</span>
+          <span class="meta">Usually same day</span>
         </span>
       </button>
 
