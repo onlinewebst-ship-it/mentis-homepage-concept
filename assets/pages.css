@@ -1,0 +1,101 @@
+/* ══════════════════════════════════════════════════════════════
+   Inner pages — shared components (assessment, product, support)
+   Appended to the homepage stylesheet; same tokens throughout.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ---------- long page titles ----------
+   The homepage H1 is three words; product pages are not. Left at the
+   homepage size a 37-character title breaks into four lines and eats the fold. */
+.hero h1.long{font-size:clamp(30px,3.9vw,48px);max-width:22ch;line-height:1.08;letter-spacing:-.01em}
+@media (max-width:680px){.hero h1.long{font-size:29px;max-width:100%}}
+
+/* ---------- numbered process steps ---------- */
+.steps{display:grid;gap:16px;margin-top:6px}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 26px 22px 74px;
+}
+.step .num{
+  position:absolute;left:22px;top:24px;width:34px;height:34px;border-radius:50%;
+  background:var(--navy);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+}
+.step h3{font-size:17px;margin:0 0 8px;letter-spacing:-.005em}
+.step p{margin:0 0 10px;font-size:15px;color:#3a4653;line-height:1.6}
+.step p:last-child{margin-bottom:0}
+.step .small{font-size:13.5px;color:var(--muted);line-height:1.55}
+.ticks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ticks li{position:relative;padding-left:22px;font-size:14px;color:#3a4653;line-height:1.55}
+.ticks li::before{
+  content:"";position:absolute;left:0;top:6px;width:12px;height:7px;
+  border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg);
+}
+
+/* ---------- two-column split with a sticky price panel ---------- */
+.split{display:grid;grid-template-columns:1fr 404px;gap:44px;align-items:start}
+.split .prose{max-width:none}
+
+.panel{
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:var(--shadow);position:sticky;top:24px;
+}
+.panel-top{padding:22px 24px 20px;background:linear-gradient(180deg,#F7FBFF,#fff);border-bottom:1px solid var(--line)}
+.pan-lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.pan-price{font-family:'Poppins',sans-serif;font-weight:800;font-size:38px;color:var(--navy);line-height:1.05;margin:8px 0 2px;letter-spacing:-.02em}
+.pan-unit{font-family:'Rubik',sans-serif;font-weight:500;font-size:14px;color:var(--muted);letter-spacing:0}
+.pan-note{font-size:13.5px;color:var(--muted);line-height:1.55;margin:10px 0 12px}
+.panel-body{padding:20px 24px 22px}
+.panel-body .book{
+  display:block;text-align:center;background:var(--blue);color:#fff;font-weight:600;font-size:15.5px;
+  padding:14px 18px;border-radius:9px;border:1px solid var(--blue);
+}
+.panel-body .book:hover{background:#11619b}
+.pan-fine{font-size:12.5px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.pan-fine a{color:var(--blue);text-decoration:underline}
+.pan-rows{margin-top:16px;border-top:1px solid var(--line)}
+.pan-rows div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pan-rows span{color:var(--muted)}
+.pan-rows b{font-weight:600;color:var(--ink);text-align:right}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:0}
+.faq summary{
+  cursor:pointer;list-style:none;padding:16px 20px;font-weight:600;font-size:15.5px;color:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--blue);line-height:1;font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;font-size:14.5px;color:#3a4653;line-height:1.62;max-width:72ch}
+
+/* ---------- closing CTA band ---------- */
+.band{background:var(--navy);color:#fff;padding:44px 0}
+.band .wrap{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
+.band h2{color:#fff;font-size:clamp(22px,2.4vw,30px);margin:0 0 6px}
+.band p{margin:0;color:#cfe0f0;font-size:15px;max-width:60ch}
+.band-actions{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+.band .cta{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff;min-width:190px}
+.band .cta:hover{background:rgba(255,255,255,.14)}
+.band .cta .lab{color:#a9c6de}
+.band .cta .val{color:#fff}
+.band .cta.primary{background:#fff;border-color:#fff}
+.band .cta.primary .lab{color:var(--muted)}
+.band .cta.primary .val{color:var(--navy)}
+.band .cta.wa{background:#25D366;border-color:#25D366}
+.band .cta.wa .lab{color:#0A2E1E;opacity:.8}
+.band .cta.wa .val{color:#0A2E1E}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .split{grid-template-columns:1fr;gap:28px}
+  .panel{position:static;max-width:520px}
+}
+@media (max-width:680px){
+  .step{padding:20px 20px 18px 20px}
+  .step .num{position:static;margin-bottom:10px}
+  .band .wrap{display:block}
+  .band-actions{margin:18px 0 0}
+  .band .cta{width:100%}
+  .pan-price{font-size:32px}
+}
