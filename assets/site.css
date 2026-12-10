@@ -106,8 +106,7 @@ body.ann-off .ann{display:none!important}
 /* ---------- hero ---------- */
 .hero{
   position:relative;overflow:hidden;
-  background:linear-gradient(100deg,rgba(8,44,75,.94) 0%,rgba(11,61,103,.88) 46%,rgba(20,112,178,.62) 100%),
-             url('https://mentisclinic.co.uk/wp-content/uploads/2023/07/mentis-clinic-outside-1024x461.jpg') center/cover no-repeat;
+  background:linear-gradient(105deg,#082C4B 0%,#0E4570 55%,#12609A 100%);
   background-color:#0B3D67;
   color:#fff;
 }
