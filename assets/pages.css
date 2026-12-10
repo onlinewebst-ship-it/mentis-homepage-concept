@@ -99,3 +99,29 @@
   .band .cta{width:100%}
   .pan-price{font-size:32px}
 }
+/* ---------- fee table (two schedules side by side) ---------- */
+.fee-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:4px;font-size:14.5px;
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.fee-table thead th{
+  text-align:left;font:600 11px/1 'Rubik',sans-serif;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);background:#F7FBFF;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+.fee-table thead th:nth-child(2),.fee-table thead th:nth-child(3){text-align:right;width:170px}
+.fee-table tbody th{
+  text-align:left;font-weight:600;color:var(--ink);padding:14px 18px;border-bottom:1px solid var(--line);
+}
+.fee-table tbody th span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fee-table tbody td{
+  text-align:right;padding:14px 18px;border-bottom:1px solid var(--line);
+  font-family:'Poppins',sans-serif;font-weight:600;color:var(--navy);white-space:nowrap;
+}
+.fee-table tbody td:nth-child(3){color:var(--blue)}
+.fee-table tbody tr:last-child th,.fee-table tbody tr:last-child td{border-bottom:0}
+.fee-table tr.hl{background:#FAFCFF}
+.fee-note{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0;max-width:78ch}
+
+@media (max-width:680px){
+  .fee-table{font-size:13.5px}
+  .fee-table thead th,.fee-table tbody th,.fee-table tbody td{padding:11px 12px}
+  .fee-table thead th:nth-child(2),.fee-table thead th:nth-child(3){width:auto}
+}
