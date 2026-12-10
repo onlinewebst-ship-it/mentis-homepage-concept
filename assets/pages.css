@@ -11,6 +11,13 @@
 
 /* ---------- numbered process steps ---------- */
 .steps{display:grid;gap:16px;margin-top:6px}
+@media (min-width:1000px){.steps{grid-template-columns:1fr 1fr}}
+/* odd number of steps: let the last card close the grid rather than leaving a hole */
+@media (min-width:1000px){
+  .step:last-child:nth-child(odd){grid-column:1/-1}
+  .step:last-child:nth-child(odd) p,
+  .step:last-child:nth-child(odd) .ticks{max-width:37em}
+}
 .step{
   position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
   padding:24px 26px 22px 74px;
@@ -33,7 +40,7 @@
 
 /* ---------- two-column split with a sticky price panel ---------- */
 .split{display:grid;grid-template-columns:1fr 404px;gap:44px;align-items:start}
-.split .prose{max-width:none}
+.split .prose{max-width:37em}
 
 .panel{
   border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
@@ -124,4 +131,31 @@
   .fee-table{font-size:13.5px}
   .fee-table thead th,.fee-table tbody th,.fee-table tbody td{padding:11px 12px}
   .fee-table thead th:nth-child(2),.fee-table thead th:nth-child(3){width:auto}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Reading comfort — evidence-based caps (see
+   notes/2026-12-10-dyslexia-friendly-web-practices.md)
+   Line length target 60–70 characters. Unclamped, .step p ran to
+   133 characters and .prose p to 82 on a 1280px viewport.
+   ══════════════════════════════════════════════════════════════ */
+.prose,.split .prose{max-width:37em}
+.step p,.step .ticks li{max-width:none}
+.faq details p{max-width:37em}
+.hero .sub{max-width:37em}
+.band p{max-width:34em}
+.card .desc{max-width:46ch}
+
+/* skip link — WCAG 2.4.1 */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:999;
+  background:var(--navy);color:#fff;padding:12px 18px;border-radius:0 0 8px 0;
+  font-weight:600;font-size:15px;
+}
+.skip:focus{left:0}
+
+/* visible focus ring, on light and on navy */
+a:focus-visible,button:focus-visible,summary:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #FFB020;outline-offset:3px;border-radius:4px;
 }
