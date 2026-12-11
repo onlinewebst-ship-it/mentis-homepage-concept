@@ -89,11 +89,9 @@
 .band .cta.primary{background:var(--gold);border-color:var(--gold)}
 .band .cta.primary .lab{color:rgba(3,50,107,.72)}
 .band .cta.primary .val{color:var(--navy)}
-.band .cta.wa{background:transparent;border-color:rgba(255,255,255,.38)}
-.band .cta.wa .lab{color:rgba(255,255,255,.78)}
-.band .cta.wa .val{color:#fff}
-.band .cta.wa .ico{background:#25D366;color:#0A2E1E}
-.band .cta.wa:hover{background:rgba(255,255,255,.10)}
+.band .cta.wa{background:#25D366;border-color:#25D366}
+.band .cta.wa .lab{color:#0A2E1E;opacity:.8}
+.band .cta.wa .val{color:#0A2E1E}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
