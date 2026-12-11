@@ -10,10 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0B3D67;
-  --navy-deep:#082C4B;
-  --blue:#1470B2;
-  --sky:#5BA6D9;
+  --navy:#03326B;
+  --navy-deep:#02234A;
+  --blue:#266592;
+  --sky:#9CC8E4;
+  --gold:#E5A13E;
+  --gold-deep:#C9832A;
   --purple:#273272;
   --ink:#1D2B36;
   --muted:#5C6E7E;
@@ -101,7 +103,7 @@ body.ann-off .ann{display:none!important}
 .site-head{background:#fff;border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:28px;height:88px}
 .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-.brand img{height:52px;width:auto}
+.brand img{height:56px;width:auto}
 .brand-fallback{display:none}
 .nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--navy)}
 .nav a{opacity:.9}
@@ -119,7 +121,7 @@ body.ann-off .ann{display:none!important}
   position:relative;overflow:hidden;
   background:linear-gradient(100deg,rgba(8,44,75,.94) 0%,rgba(11,61,103,.88) 46%,rgba(20,112,178,.62) 100%),
              url('https://mentisclinic.co.uk/wp-content/uploads/2023/07/mentis-clinic-outside-1024x461.jpg') center/cover no-repeat;
-  background-color:#0B3D67;
+  background-color:#03326B;
   color:#fff;
 }
 .hero-inner{padding-top:56px;padding-bottom:44px}
@@ -166,11 +168,11 @@ body.ann-off .ann{display:none!important}
 }
 .cta .val{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;line-height:1.2;display:block}
 .cta .meta{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
-.cta.primary{background:var(--sky);color:#fff;border-color:rgba(255,255,255,.4)}
-.cta.primary .lab{color:rgba(255,255,255,.8)}
-.cta.primary .meta{color:rgba(255,255,255,.85)}
-.cta.primary .ico{background:rgba(255,255,255,.18);color:#fff}
-.cta.primary:hover{background:#4E9CD2}
+.cta.primary{background:var(--gold);color:var(--navy);border-color:rgba(255,255,255,.45)}
+.cta.primary .lab{color:rgba(3,50,107,.72)}
+.cta.primary .meta{color:rgba(3,50,107,.78)}
+.cta.primary .ico{background:rgba(3,50,107,.13);color:var(--navy)}
+.cta.primary:hover{background:#F2BC63}
 .cta.ghost{background:#fff;border-color:#fff;color:var(--navy)}
 .cta.ghost .lab{color:var(--muted)}
 .cta.ghost .meta{color:var(--muted)}
@@ -211,10 +213,10 @@ body.ann-off .ann{display:none!important}
 .sec-head .right{margin-left:auto;text-align:right}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .prose{max-width:790px}
-.prose h2{font-size:27px;margin:0 0 14px;color:#0B3D67}
+.prose h2{font-size:27px;margin:0 0 14px;color:var(--navy)}
 .prose h2+p{margin-top:0}
 .prose p{font-size:16.5px;line-height:1.65;color:#3a4653;margin:0 0 15px}
-.prose .strap{font-size:21px;font-weight:800;color:#0B3D67;letter-spacing:-.2px;margin:26px 0 10px}
+.prose .strap{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.2px;margin:26px 0 10px}
 .prose .small{font-size:13.5px;color:#6b7784;line-height:1.5}
 .hero .incl{font-size:15.5px;color:#eaf3fb;margin:18px 0 0;max-width:680px;line-height:1.6;text-shadow:0 1px 3px rgba(4,20,35,.55)}
 .hero .incl b{color:#ffffff}
@@ -334,7 +336,7 @@ body.ann-off .ann{display:none!important}
 .field{margin-bottom:14px}
 .field label{display:block;font:600 11px/1 'Rubik',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:7px}
 .field input{width:100%;padding:12px 13px;border:1px solid #CBD8E3;border-radius:6px;font:400 15px 'Rubik',sans-serif;color:var(--ink)}
-.field input:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:var(--sky)}
+.field input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
 .consent{display:flex;gap:9px;align-items:flex-start;font-size:11.8px;color:var(--muted);line-height:1.45;margin:14px 0 18px}
 .consent input{margin-top:2px}
 .modal .go{width:100%;padding:14px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:600 13px/1 'Rubik',sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}

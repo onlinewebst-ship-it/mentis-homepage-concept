@@ -1,8 +1,10 @@
 :root{
-  --navy:#0B3D67;
-  --navy-deep:#082C4B;
-  --blue:#1470B2;
-  --sky:#5BA6D9;
+  --navy:#03326B;
+  --navy-deep:#02234A;
+  --blue:#266592;
+  --sky:#9CC8E4;
+  --gold:#E5A13E;
+  --gold-deep:#C9832A;
   --purple:#273272;
   --ink:#1D2B36;
   --muted:#5C6E7E;
@@ -90,7 +92,7 @@ body.ann-off .ann{display:none!important}
 .site-head{background:#fff;border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:28px;height:88px}
 .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-.brand img{height:52px;width:auto}
+.brand img{height:56px;width:auto}
 .brand-fallback{display:none}
 .nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--navy)}
 .nav a{opacity:.9}
@@ -106,7 +108,7 @@ body.ann-off .ann{display:none!important}
 /* ---------- hero ---------- */
 .hero{
   position:relative;overflow:hidden;
-  background:linear-gradient(105deg,#082C4B 0%,#0E4570 55%,#12609A 100%);
+  background:linear-gradient(105deg,#02234A 0%,#03326B 55%,#0F5A8E 100%);
   background-color:#0B3D67;
   color:#fff;
 }
@@ -154,11 +156,11 @@ body.ann-off .ann{display:none!important}
 }
 .cta .val{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;line-height:1.2;display:block}
 .cta .meta{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
-.cta.primary{background:var(--blue);color:#fff;border-color:rgba(255,255,255,.4)}
-.cta.primary .lab{color:rgba(255,255,255,.8)}
-.cta.primary .meta{color:rgba(255,255,255,.85)}
-.cta.primary .ico{background:rgba(255,255,255,.18);color:#fff}
-.cta.primary:hover{background:#4E9CD2}
+.cta.primary{background:var(--gold);color:var(--navy);border-color:rgba(255,255,255,.45)}
+.cta.primary .lab{color:rgba(3,50,107,.72)}
+.cta.primary .meta{color:rgba(3,50,107,.78)}
+.cta.primary .ico{background:rgba(3,50,107,.13);color:var(--navy)}
+.cta.primary:hover{background:#F2BC63}
 .cta.ghost{background:#fff;border-color:#fff;color:var(--navy)}
 .cta.ghost .lab{color:var(--muted)}
 .cta.ghost .meta{color:var(--muted)}
