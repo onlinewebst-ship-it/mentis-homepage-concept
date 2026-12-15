@@ -1,0 +1,114 @@
+/* ── Dyslexia-friendly view ("dual" mode) ──────────────────────────────
+   Toggled by the header switch (assets/dual.js), which sets html.dys.
+   Every rule here is scoped to html.dys so the normal site is untouched.
+   Basis: BDA Dyslexia Style Guide 2023, WCAG 2.2 SC 1.4.12, UK Home Office
+   "Designing for users with dyslexia", Rello/Pielot/Marcos 2013.
+   Notes: notes/2026-12-10-dyslexia-friendly-web-practices.md
+   ─────────────────────────────────────────────────────────────────────── */
+
+html.dys{
+  --dys-bg:#FBF6EA;          /* cream, not white: BDA asks for light-not-white */
+  --dys-ink:#1E2733;
+  --dys-rule:#C7D3DF;
+  background:var(--dys-bg);
+}
+
+/* Plain, familiar sans — Arial is the first face the BDA lists. */
+html.dys body,
+html.dys p, html.dys li, html.dys td, html.dys th,
+html.dys h1, html.dys h2, html.dys h3, html.dys h4,
+html.dys summary, html.dys button, html.dys a{
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+html.dys body{
+  background:var(--dys-bg);
+  color:var(--dys-ink);
+  font-size:19px;
+  line-height:1.75;
+  letter-spacing:.02em;
+  word-spacing:.14em;
+}
+
+/* Headings sit at least 20% above body text (BDA). */
+html.dys h1{font-size:clamp(38px,4.6vw,56px) !important;line-height:1.15;letter-spacing:0}
+html.dys h2{font-size:32px !important;line-height:1.2;letter-spacing:0}
+html.dys h3{font-size:23px !important;line-height:1.25;letter-spacing:0}
+html.dys h4{font-size:20px !important;line-height:1.3;letter-spacing:0}
+
+/* Body copy at 19px, secondary text no smaller than 17px. */
+html.dys p, html.dys li{font-size:19px !important;line-height:1.75 !important}
+html.dys .prose p, html.dys .step p, html.dys .faq details p,
+html.dys .card .desc, html.dys .panel p{
+  font-size:17.5px !important;line-height:1.75 !important;color:var(--dys-ink) !important;
+}
+html.dys .card .desc, html.dys .step p, html.dys .faq details p, html.dys .prose p{
+  max-width:31em;           /* 60-70 characters at this size and tracking */
+}
+html.dys .hero .sub{font-size:19px !important;max-width:31em}
+html.dys .cta .val{font-size:19px !important;letter-spacing:0}
+html.dys .cta .lab, html.dys .cta .meta{font-size:15px !important;letter-spacing:.01em}
+
+/* Room to breathe between blocks. */
+html.dys p{margin-bottom:1.1em}
+html.dys h2{margin-top:1.5em}
+html.dys h3{margin-top:1.2em}
+html.dys li{margin-bottom:.5em}
+html.dys .prose p + p{margin-top:.9em}
+html.dys .cards, html.dys .steps, html.dys .faq{gap:22px}
+
+/* Italics crowd — BDA says use bold instead. */
+html.dys em, html.dys i{font-style:normal;font-weight:700}
+
+/* Capitals slow word-shape recognition: drop the uppercase styling. */
+html.dys *{text-transform:none !important}   /* buttons, chips, table heads, footer — no all-caps anywhere */
+
+/* Links: underline, not colour alone. */
+html.dys a{text-decoration-thickness:2px;text-underline-offset:3px}
+html.dys .prose a, html.dys .faq details a, html.dys .panel a{text-decoration:underline}
+html.dys .nav a{text-decoration:none}
+html.dys .nav a:hover, html.dys .nav a:focus-visible{text-decoration:underline}
+
+/* Flat, single-colour surfaces — no gradients or patterned backdrops behind text. */
+html.dys .hero{background:#03326B !important;background-image:none !important}
+html.dys .band{background:#03326B !important;background-image:none !important}
+html.dys .card, html.dys .step, html.dys .panel, html.dys .faq details{
+  background:#FFFFFF !important;box-shadow:none !important;
+  border:2px solid var(--dys-rule) !important;
+}
+html.dys .card .desc, html.dys .card .price{color:var(--dys-ink)}
+html.dys .chip{background:#FFF3DC !important;border-color:#E3B769 !important;color:#5A3B00 !important}
+
+/* Bigger targets, calmer motion. */
+html.dys .cta{min-height:64px;border-radius:14px}
+html.dys .cta .val{padding:2px 0}
+html.dys .dys-toggle{min-height:40px}
+html.dys *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+
+/* The floating chat bubble overlaps text at larger sizes — hide it in this view.
+   Contact routes stay in the hero and the footer. */
+html.dys .chat, html.dys .chat-bubble{display:none !important}
+
+/* ── The switch itself ─────────────────────────────────────────────── */
+.dys-toggle{
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 13px/1 'Rubik',Arial,sans-serif;letter-spacing:.01em;
+  padding:9px 14px;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(3,50,107,.28);background:#fff;color:#03326B;
+}
+.dys-toggle:hover{border-color:#03326B}
+.dys-toggle:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+.dys-toggle .dys-ico{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:8px;background:#FFF1D6;
+  color:#03326B;font:700 13px/1 Arial,sans-serif;
+}
+.dys-toggle[aria-pressed="true"]{background:#03326B;color:#fff;border-color:#03326B}
+.dys-toggle[aria-pressed="true"] .dys-ico{background:#E5A13E;color:#03326B}
+.dys-toggle .dys-state{font-weight:700}
+.dys-toggle[aria-pressed="true"] .dys-state{color:#E5A13E}
+
+@media (max-width:1000px){
+  .dys-toggle .dys-state{display:none}   /* keep the words, drop the state word */
+}
+/* On the navy hero the header is white, so the pill needs no dark variant. */

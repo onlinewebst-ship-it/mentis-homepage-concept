@@ -396,6 +396,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #FF
   .zone{display:none!important}
   .fold{display:none!important}
 </style>
+<link rel="stylesheet" href="assets/dual.css">
+<script>try{if(localStorage.getItem("mentis-read-mode")==="1"||/[?&]dys=1/.test(location.search))document.documentElement.classList.add("dys")}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -796,5 +798,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #FF
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
 </script>
+<script src="assets/dual.js"></script>
 </body>
 </html>
