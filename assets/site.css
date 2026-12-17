@@ -286,6 +286,7 @@ body.ann-off .ann{display:none!important}
 .btn-line:hover{background:var(--navy);color:#fff}
 
 /* ---------- footer ---------- */
+.foot-logo{height:64px;width:auto;margin:0 0 18px}
 .foot{background:var(--navy-deep);color:rgba(255,255,255,.78);padding:44px 0 34px;font-size:13.5px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
 .foot h4,.foot h3{color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:14px}
