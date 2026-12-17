@@ -70,7 +70,7 @@ html.dys .nav a{text-decoration:none}
 html.dys .nav a:hover, html.dys .nav a:focus-visible{text-decoration:underline}
 
 /* Flat, single-colour surfaces — no gradients or patterned backdrops behind text. */
-html.dys .hero{background:#03326B !important;background-image:none !important}
+html.dys .hero, html.dys .pz-hero{background:#03326B !important;background-image:none !important}
 html.dys .band{background:#03326B !important;background-image:none !important}
 html.dys .card, html.dys .step, html.dys .panel, html.dys .faq details{
   background:#FFFFFF !important;box-shadow:none !important;
