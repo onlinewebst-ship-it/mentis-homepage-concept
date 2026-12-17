@@ -445,6 +445,24 @@ body.ann-off .ann{display:none!important}
   .pz-btn{width:100%;text-align:center}
   .pz-btn-wa{justify-content:center}
 }
+
+/* ── mobile menu (nav collapses below 1080px) ─────────────── */
+.nav-toggle{display:none}
+@media (max-width:1080px){
+  .site-head .wrap{position:relative}
+  .nav-toggle{display:inline-flex;align-items:center;gap:8px;order:2;margin-left:auto;
+    padding:9px 14px;border-radius:999px;border:1.5px solid rgba(3,50,107,.28);
+    background:#fff;color:#03326B;font:600 13px/1 'Rubik',Arial,sans-serif;cursor:pointer}
+  .nav-toggle:hover{border-color:#03326B}
+  .nav-toggle:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+  .head-actions{order:3}
+  .site-head.nav-open .nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;
+    gap:0;margin:0;padding:6px 20px 12px;background:#fff;border-top:1px solid #E5ECF3;
+    box-shadow:0 16px 28px rgba(4,20,35,.14);font-size:16px;z-index:80}
+  .site-head.nav-open .nav a{padding:13px 0;border-bottom:1px solid #EDF2F7}
+  .site-head.nav-open .nav a:last-child{border-bottom:0}
+}
+
 </style>
 <link rel="stylesheet" href="assets/dual.css">
 <script>try{if(localStorage.getItem("mentis-read-mode")==="1"||/[?&]dys=1/.test(location.search))document.documentElement.classList.add("dys")}catch(e){}</script>
@@ -455,13 +473,14 @@ body.ann-off .ann{display:none!important}
     <a class="brand" href="index.html">
       <img src="assets/mentis-logo.png" alt="Mentis Clinic">
     </a>
-    <nav class="nav">
-      <a href="#">Assessments</a>
+    <nav class="nav" id="site-nav">
+      <a href="assessment.html">Assessments</a>
       <a href="pricing.html" aria-current="page">Fees</a>
-      <a href="#">Our Team</a>
-      <a href="#">Reviews</a>
-      <a href="#">Contact</a>
+      <a href="https://mentisclinic.co.uk/clinicians/">Our Team</a>
+      <a href="https://mentisclinic.co.uk/reviews/">Reviews</a>
+      <a href="https://mentisclinic.co.uk/contact-us/">Contact</a>
     </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">&#9776;</span> Menu</button>
     <div class="head-actions">
       <a class="head-call" href="tel:01482266956">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
@@ -632,5 +651,6 @@ body.ann-off .ann{display:none!important}
   </div>
 </footer>
 <script src="assets/dual.js"></script>
+<script src="assets/nav.js"></script>
 </body>
 </html>
