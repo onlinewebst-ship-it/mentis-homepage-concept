@@ -70,8 +70,28 @@ html.dys .nav a{text-decoration:none}
 html.dys .nav a:hover, html.dys .nav a:focus-visible{text-decoration:underline}
 
 /* Flat, single-colour surfaces — no gradients or patterned backdrops behind text. */
-html.dys .hero, html.dys .pz-hero{background:#03326B !important;background-image:none !important}
-html.dys .band{background:#03326B !important;background-image:none !important}
+html.dys .hero, html.dys .pz-hero, html.dys .band{
+  background:#E9F1F8 !important;background-image:none !important;color:#12263A !important;
+}
+/* dark ink on a pale tint reads easier than white on colour (Rebecca, Dec 2026) */
+html.dys .hero h1, html.dys .hero .sub, html.dys .hero .sub strong,
+html.dys .hero .incl, html.dys .hero .incl b,
+html.dys .band h2, html.dys .band p,
+html.dys .pz-hero h1, html.dys .pz-hero p, html.dys .pz-hero .eyebrow{color:#12263A !important}
+html.dys .hero .eyebrow{background:#fff !important;border-color:#B9CBDC !important;color:#12263A !important}
+html.dys .hero .trust{color:#22303F !important;border-top-color:#B9CBDC !important}
+html.dys .band .cta{background:#fff !important;border-color:#B9CBDC !important;color:#03326B !important}
+html.dys .band .cta .lab{color:#3A4B5C !important}
+html.dys .band .cta .val{color:#03326B !important}
+html.dys .band .cta.primary{background:#E5A13E !important;border-color:#E5A13E !important}
+html.dys .band .cta.primary .val{color:#03326B !important}
+html.dys .foot{background:#E9F1F8 !important;color:#12263A !important}
+html.dys .foot h3, html.dys .foot h4{color:#0B2238 !important}
+html.dys .foot a{color:#0B3B7A !important}
+html.dys .foot .reg{color:#3B4A59 !important;border-top-color:#B9CBDC !important}
+html.dys .foot-logo{display:none !important}
+html.dys .foot-logo-dark{display:block !important}
+.foot-logo-dark{display:none;height:64px;width:auto;margin:0 0 18px}
 html.dys .card, html.dys .step, html.dys .panel, html.dys .faq details{
   background:#FFFFFF !important;box-shadow:none !important;
   border:2px solid var(--dys-rule) !important;

@@ -396,3 +396,9 @@ body.ann-off .ann{display:none!important}
   .site-head.nav-open .nav a{padding:13px 0;border-bottom:1px solid #EDF2F7}
   .site-head.nav-open .nav a:last-child{border-bottom:0}
 }
+
+.note{background:var(--amber-bg);border:1px solid var(--amber-line);border-left:4px solid var(--gold);
+  border-radius:8px;padding:14px 18px;margin:18px 0 4px;font-size:16.5px;line-height:1.6;color:#3A4653}
+.note strong{color:#5A3B00}
+.note a{color:var(--navy);font-weight:600}
+.sec-head h2::after{content:"";display:block;width:46px;height:4px;border-radius:2px;background:var(--gold);margin-top:12px}
